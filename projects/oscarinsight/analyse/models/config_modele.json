@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "date": "2026-12-10 01:11:54",
+  "fichier_donnees": "oscars_brut_2026-12-10_005309.csv",
+  "origine_donnees": "site",
+  "nb_films": 87,
+  "annees": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015
+  ],
+  "modele": "ZT-NegBin",
+  "variables": [
+    "nominations",
+    "annee_c",
+    "nom_carre"
+  ],
+  "prevision": "médiane",
+  "MAE": 0.392,
+  "MAE_IC95": [
+    0.2437,
+    0.546
+  ],
+  "reference": "Base : taux x nominations",
+  "MAE_reference": 0.5289,
+  "R2_hors_echantillon": 0.6175
+}

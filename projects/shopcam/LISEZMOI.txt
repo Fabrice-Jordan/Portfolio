@@ -1,0 +1,79 @@
+TP ShopCam - Entrepot de donnees (Pentaho Data Integration + MySQL/MariaDB)
+=========================================================================
+
+CONTENU
+  sql/ERP_Ventes_Source.sql              base source (cree erp_ventes_source + donnees de test)
+  sql/dwh_shopcam.sql                    structure de l'entrepot (cree dwh_shopcam)
+  sql/charger_faits.sql                  remplit fact_ventes et fact_livraisons (apres Kettle)
+  sql/verification.sql                   requetes de controle (resultats attendus en commentaire)
+  sql/dwh_shopcam_COMPLET_avec_donnees.sql   raccourci : entrepot DEJA rempli (dimensions + faits)
+  input/Logistique.csv                   fichier logistique (UTF-8)
+  transformations/connexion.ktr          test des deux connexions
+  transformations/TR_Dim_*.ktr           les 4 transformations de dimensions
+
+
+OPTION A - Le plus rapide (sans Pentaho)
+  1. Demarrer MySQL/MariaDB (XAMPP) puis ouvrir phpMyAdmin > onglet "Importer".
+  2. Importer sql/ERP_Ventes_Source.sql
+  3. Importer sql/dwh_shopcam_COMPLET_avec_donnees.sql
+  4. Lancer sql/verification.sql : 365 / 8 / 4 / 4 / 5 / 9 / 17 / 12 lignes.
+
+
+OPTION B - Chargement avec Pentaho (Spoon)
+  0. Une seule fois : le pilote JDBC MySQL n'est PAS fourni avec Pentaho. Telecharger
+     "MySQL Connector/J" (dev.mysql.com/downloads/connector/j, choisir "Platform Independent"),
+     copier le .jar dans  <dossier pentaho>\data-integration\lib  puis REDEMARRER Spoon.
+     (Sans lui l'erreur est : "Driver class 'org.gjt.mm.mysql.Driver' could not be found".
+      Si Spoon ne reconnait pas un Connector/J 8.x, utiliser la 5.1.49.)
+  1. Importer dans phpMyAdmin : sql/ERP_Ventes_Source.sql puis sql/dwh_shopcam.sql
+  2. Spoon > Fichier > Ouvrir > transformations/connexion.ktr > Executer : doit finir sans erreur.
+  3. Executer, dans cet ordre ou n'importe quel ordre :
+       TR_Dim_Temps.ktr
+       TR_Dim_Produit.ktr
+       TR_Dim_Agence_Paiement_Transport.ktr
+       TR_Dim_Client_SCD2.ktr
+  4. Importer / executer sql/charger_faits.sql dans phpMyAdmin (onglet SQL), puis verification.sql.
+
+  Connexion : par defaut localhost, port 3306, utilisateur root, mot de passe VIDE (XAMPP).
+  Si votre configuration est differente, changer les parametres dans la fenetre d'execution de
+  Spoon (ou Clic droit > Proprietes > Parametres) : DB_HOST, DB_PORT, DB_USER, DB_PASSWORD,
+  DB_DWH (dwh_shopcam), DB_ERP (erp_ventes_source). Plus aucun mot de passe n'est stocke dans les fichiers.
+
+
+CE QUI A ETE CORRIGE
+  - TR_Dim_Temps : la colonne obligatoire nom_mois n'etait jamais alimentee
+    (erreur "Field 'nom_mois' doesn't have a default value"). Ajout d'une etape "Nom du mois".
+  - TR_Dim_Client_SCD2 : le champ de version pointait sur la colonne "actif" au lieu de "version".
+    La colonne actif est maintenant calculee automatiquement (1 = version courante).
+    Les colonnes de dim_client ont des valeurs par defaut : Kettle insere en plus une ligne
+    "INCONNU" (cle 1) en n'ecrivant que 2 colonnes, ce qui echouait en mode SQL strict.
+  - TR_Dim_Agence_Paiement_Transport : chemin du CSV code en dur sur un Bureau Windows ->
+    chemin relatif au projet ; lecture en UTF-8 (sinon "Livree", "Yaounde" arrivent avec des caracteres
+    casses) ; ajout d'un tri avant "Dedoublonner" (l'etape Unique exige des donnees triees).
+  - Tous les .ktr : base et tables en minuscules comme dans dwh_shopcam.sql (sous Linux/macOS,
+    "Dim_Temps" et "dim_temps" sont deux tables differentes) ; connexions parametrables.
+  - connexion.ktr etait vide : c'est maintenant un vrai test des deux connexions.
+  - dim_client : erreur "Column 'date_debut' cannot be null" -> la date de debut de la 1re version
+    est desormais la date d'inscription du client, et un trigger (trg_dim_client_bi) remplace
+    toute date vide par 1900-01-01 / 2199-12-31.
+  - Scripts SQL : ajout de CREATE DATABASE / USE et de DROP TABLE IF EXISTS (rejouables).
+
+REMARQUES
+  - dim_client contient 8 clients + 1 ligne "INCONNU" (ajoutee par l'etape SCD2 de Kettle) : normal.
+  - dim_temps couvre l'annee 2026 (365 jours), ce qui suffit pour les commandes de la base source.
+  - La remise (Lignes_Cmd.remise) est traitee comme une remise totale sur la ligne.
+
+
+AJOUTS (completion du devoir)
+  transformations/TR_Fact_Ventes.ktr        faits ventes (grain = ligne de commande) : Calculator + lookups + SCD2 a la date de commande
+  transformations/TR_Fact_Livraisons.ktr    faits livraisons (grain = commande) : CSV x SQL (Stream lookup), delai en jours,
+                                            commande 1012 non livree -> cle date NULL + trace dans rejets/commandes_en_cours.csv
+  jobs/JOB_Chargement_DWH_ShopCam.kjb       job maitre : Start -> verif Logistique.csv -> 4 dimensions en parallele -> faits en
+                                            sequence -> log succes / echec (logs/chargement_dwh.log)
+  sql/requetes_olap.sql                     3 requetes OLAP de validation (testees sur MariaDB 10.11)
+  sql/test_scd2.sql                         test de mutation SCD2 (client 102 : Standard -> VIP)
+
+  Ordre conseille dans Spoon : ouvrir jobs/JOB_Chargement_DWH_ShopCam.kjb > Executer.
+  Si une etape signale un champ manquant a l'ouverture, ouvrir la boite de dialogue de l'etape et cliquer OK
+  (Spoon recalcule les metadonnees) puis enregistrer.
+  Rejouer charger_faits.sql n'est plus necessaire : les faits sont charges par Pentaho (INSERT/UPDATE idempotent).

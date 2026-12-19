@@ -1,0 +1,9 @@
+﻿id_produit_sk,id_produit_nk,sku,libelle,categorie,sous_categorie,prix_achat_unitaire
+1,1,ELC-TV-001,Téléviseur Smart LED 55 pouces,ÉLECTRONIQUE,TÉLÉVISION,210000.00
+2,2,ELC-SM-002,Smartphone Galaxy A55 128Go,ÉLECTRONIQUE,TÉLÉPHONIE,165000.00
+3,3,ELC-PC-003,Ordinateur Portable ProBook 15,INFORMATIQUE,PC PORTABLES,320000.00
+4,4,ELC-AC-004,Écouteurs Sans Fil Bluetooth,ÉLECTRONIQUE,AUDIO,15000.00
+5,5,ELM-FR-005,Réfrigérateur Combiné 300L,ÉLECTROMÉNAGER,FROID,240000.00
+6,6,ELM-CL-006,Climatiseur Split 1.5 CV,ÉLECTROMÉNAGER,CLIMATISATION,185000.00
+7,7,ELM-CU-007,Micro-ondes Digital 25L,ÉLECTROMÉNAGER,CUISSON,45000.00
+8,8,INF-IM-008,Imprimante Multifonction Wi-Fi,INFORMATIQUE,PÉRIPHÉRIQUES,75000.00

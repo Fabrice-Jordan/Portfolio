@@ -1,0 +1,5 @@
+﻿id_agence_sk,id_agence_nk,nom_agence,type_canal,ville
+1,1,Agence Yaoundé,Physique,Yaoundé
+2,2,Agence Douala,Physique,Douala
+3,3,Agence Bafoussam,Physique,Bafoussam
+4,4,Site web,En ligne,En ligne

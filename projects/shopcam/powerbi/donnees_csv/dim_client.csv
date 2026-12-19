@@ -1,0 +1,10 @@
+﻿id_client_sk,id_client_nk,nom,ville,quartier,segment,date_inscription,date_debut,date_fin,version,actif
+1,0,INCONNU,INCONNU,INCONNU,INCONNU,1900-01-01,1900-01-01 00:00:00,2199-12-31 00:00:00,1,1
+2,101,Kamga Jean-Paul,Yaoundé,Bastos,VIP,2025-02-10,1900-01-01 00:00:00,2199-12-31 00:00:00,1,1
+3,102,Ngono Mireille,Yaoundé,Ngoa-Ekellé,Standard,2025-05-18,1900-01-01 00:00:00,2199-12-31 00:00:00,1,1
+4,103,Tchouameni Boris,Douala,Bonapriso,VIP,2025-01-12,1900-01-01 00:00:00,2199-12-31 00:00:00,1,1
+5,104,Fotsing Clarisse,Bafoussam,Tamdja,Standard,2025-08-03,1900-01-01 00:00:00,2199-12-31 00:00:00,1,1
+6,105,Mbarga Alain,Yaoundé,Mvan,Standard,2025-11-20,1900-01-01 00:00:00,2199-12-31 00:00:00,1,1
+7,106,Ndjock Estelle,Douala,Akwa,VIP,2025-03-25,1900-01-01 00:00:00,2199-12-31 00:00:00,1,1
+8,107,Abega Rodrigue,Yaoundé,Biyem-Assi,Standard,2026-01-14,1900-01-01 00:00:00,2199-12-31 00:00:00,1,1
+9,108,Kouam Sandrine,Bafoussam,Djeleng,Standard,2026-02-02,1900-01-01 00:00:00,2199-12-31 00:00:00,1,1

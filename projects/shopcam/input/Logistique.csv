@@ -1,0 +1,13 @@
+id_cmd,transporteur,cout_livraison,statut_livraison
+1001,CamExpress,3500,Livrée
+1002,Yaoundé Coursier,2000,Livrée
+1003,Littoral Fret,5000,Livrée
+1004,Ouest Logistique,4500,Livrée
+1005,CamExpress,2500,Livrée
+1006,Littoral Fret,4000,Livrée
+1007,Yaoundé Coursier,3000,Livrée
+1008,CamExpress,2500,Livrée
+1009,Ouest Logistique,4000,Livrée
+1010,CamExpress,3500,Livrée
+1011,Littoral Fret,6000,Livrée
+1012,CamExpress,3500,En transit

@@ -1,0 +1,20 @@
+{
+  "name": "ShopCam",
+  "dataColors": [
+    "#1664D9",
+    "#F28C0F",
+    "#1EA35A",
+    "#7A5CDB",
+    "#0B2A6B",
+    "#D64545"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#14233B",
+  "tableAccent": "#1664D9",
+  "good": "#1EA35A",
+  "neutral": "#F28C0F",
+  "bad": "#D64545",
+  "maximum": "#1664D9",
+  "center": "#F28C0F",
+  "minimum": "#D64545"
+}

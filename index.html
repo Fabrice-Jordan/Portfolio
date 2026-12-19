@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOTRE_NOM · Portfolio Data</title>
+<meta name="description" content="Portfolio de VOTRE_NOM, étudiant à l’ISSEA : entrepôt de données, web scraping, modélisation statistique, management.">
+<style>
+:root{--bg:#fafaf7;--fg:#1c1c1a;--muted:#5d5d57;--card:#fff;--line:#e3e2da;--accent:#0f6e56;--tag:#e6f2ee;--tagfg:#0b4f3e}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--fg:#ecebe4;--muted:#a3a29a;--card:#1f1f1c;--line:#34342f;--accent:#5dcaa5;--tag:#1d332c;--tagfg:#9fe1cb}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:18px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
+nav b{margin-right:auto}nav a{text-decoration:none;color:var(--muted);font-size:14px}nav a:hover{color:var(--accent)}
+.hero{padding:68px 0 34px}.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:0 0 12px}
+.hero p{font-size:18px;color:var(--muted);max-width:660px;margin:0 0 22px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--accent);text-decoration:none;font-weight:600;margin:0 8px 8px 0}
+.btn.p{background:var(--accent);color:var(--bg)}
+section{padding:34px 0}h2{font-size:26px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}.card h3{margin:0 0 6px;font-size:17px}
+.tag{display:inline-block;background:var(--tag);color:var(--tagfg);font-size:12px;padding:2px 9px;border-radius:99px;margin:0 6px 6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:6px 14px;border-radius:99px;cursor:pointer;font:inherit;font-size:14px}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:18px}
+.proj h3{margin:0 0 4px;font-size:21px}.meta{color:var(--muted);font-size:14px;margin:0 0 12px}
+.proj dt{font-weight:700;margin-top:10px}.proj dd{margin:2px 0 0}
+.kpis{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.kpi{flex:1 1 110px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.kpi b{display:block;font-size:21px;color:var(--accent)}.kpi span{font-size:13px;color:var(--muted)}
+.proj img{max-width:100%;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.soon{border-style:dashed}.badge{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-left:8px;vertical-align:middle}
+.tl{border-left:2px solid var(--line);margin:0;padding:0 0 0 18px}.tl li{list-style:none;margin-bottom:14px}.tl b{display:block}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>VOTRE_NOM</b><a href="#profil">Profil</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#avenir">À venir</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>Données, statistiques et décisions.</h1>
+<p>VOTRE_NOM, étudiant à l’ISSEA (Yaoundé). Je conçois des entrepôts de données, je collecte et modélise des données, et je mets en place des organisations qui fonctionnent.</p>
+<a class="btn p" href="#projets">Voir mes projets</a><a class="btn" href="URL_LINKEDIN">LinkedIn</a><a class="btn" href="URL_GITHUB">GitHub</a>
+</div></header>
+
+<section id="profil"><div class="wrap">
+<h2>Profil</h2><p class="sub">Formation et orientation</p>
+<ul class="tl">
+<li><b>Institut Sous-régional de Statistique et d’Économie Appliquée (ISSEA), Yaoundé</b>Cycle ingénieur statisticien économiste, ISE 3, voie DSM, année 2026-2027.</li>
+<li><b>Orientation</b>Métiers de la donnée : ingénierie (entrepôt, ETL), data mining (web scraping et web mining), modélisation statistique et économétrie appliquée. <i>(À personnaliser : poste ou stage visé.)</i></li>
+</ul></div></section>
+
+<section id="competences"><div class="wrap">
+<h2>Compétences</h2><p class="sub">Celles que j’ai déjà utilisées dans mes projets</p>
+<div class="grid">
+<div class="card"><h3>Entrepôt de données &amp; ETL</h3><span class="tag">Modélisation dimensionnelle</span><span class="tag">SCD Type 2</span><span class="tag">Pentaho PDI</span><span class="tag">OLAP</span></div>
+<div class="card"><h3>Bases de données</h3><span class="tag">SQL</span><span class="tag">MySQL / MariaDB</span></div>
+<div class="card"><h3>Python &amp; collecte</h3><span class="tag">pandas</span><span class="tag">Selenium</span><span class="tag">BeautifulSoup</span><span class="tag">Streamlit</span><span class="tag">Plotly</span></div>
+<div class="card"><h3>Statistiques &amp; économétrie</h3><span class="tag">SVAR / VAR</span><span class="tag">Séries temporelles</span><span class="tag">Modèles de comptage</span><span class="tag">Random Forest</span><span class="tag">Validation croisée</span><span class="tag">Bootstrap</span></div>
+<div class="card"><h3>Text mining &amp; machine learning</h3><span class="tag">LDA / NMF</span><span class="tag">TF-IDF</span><span class="tag">VADER</span><span class="tag">scikit-learn</span><span class="tag">Extra Trees</span></div>
+<div class="card"><h3>Développement web</h3><span class="tag">Django</span></div>
+<div class="card"><h3>Organisation &amp; gestion</h3><span class="tag">Gestion d’équipe</span><span class="tag">Circuit d’information</span></div>
+</div></div></section>
+
+<section id="projets"><div class="wrap">
+<h2>Projets</h2><p class="sub">Chaque fiche indique le contexte, mon rôle, les outils et les résultats.</p>
+<div class="chips" id="chips"></div><div id="list"></div>
+</div></section>
+
+<section id="avenir"><div class="wrap">
+<h2>À venir</h2><p class="sub">Projets prévus, ajoutés dès qu’ils sont rendus</p>
+<div class="grid" id="soon"></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2>Contact</h2><p class="sub">Je cherche un stage ou un premier poste dans la donnée.</p>
+<a class="btn p" href="mailto:VOTRE_EMAIL">VOTRE_EMAIL</a><a class="btn" href="URL_LINKEDIN">LinkedIn</a><a class="btn" href="URL_GITHUB">GitHub</a>
+</div></section>
+
+<footer><div class="wrap">© 2026 VOTRE_NOM · Yaoundé, Cameroun · Dernière mise à jour : décembre 2026. Les projets de groupe sont signalés comme tels.</div></footer>
+
+<noscript><div class="wrap"><p>Ce portfolio nécessite JavaScript pour afficher la liste des projets.</p></div></noscript>
+<script>
+/* ===== LISTE DES PROJETS : copier un bloc pour en ajouter un. publie:false = masqué. ===== */
+const PROJECTS = [
+{publie:true, id:"shopcam", cat:"Entrepôt de données & ETL", niveau:"ISE 3", date:"Décembre 2026", type:"Travaux pratiques de modélisation décisionnelle",
+ titre:"ShopCam : entrepôt de données e-commerce",
+ outils:["SQL","Pentaho PDI","MariaDB","Kimball","SCD Type 2"],
+ contexte:"Une entreprise vend dans trois agences et sur le web. Elle veut suivre ventes, marges et délais de livraison, et garder l’historique d’un client qui passe de « Standard » à « VIP ».",
+ role:"Conception du modèle dimensionnel, du pipeline ETL et des requêtes de validation.",
+ solution:"Constellation de deux tables de faits : Fact_Ventes (une ligne par ligne de commande) et Fact_Livraisons (une ligne par commande), avec six dimensions dont Dim_Client en SCD Type 2. Un job Pentaho charge les dimensions en parallèle puis les faits, et journalise les succès et les échecs. Les frais de transport restent au niveau de la commande, ce qui évite de les compter plusieurs fois.",
+ kpis:[["2","tables de faits"],["6","dimensions"],["3","requêtes OLAP validées"],["1","job ETL de bout en bout"]],
+ image:"assets/shopcam-constellation.svg", alt:"Schéma en constellation de l’entrepôt ShopCam",
+ liens:[["Tableau de bord interactif","projects/shopcam/dashboard/"],["Code et README","projects/shopcam/"]]},
+{publie:true, id:"oscars", cat:"Web scraping", niveau:"ISE 3", date:"Décembre 2026", type:"Projet de groupe de 4 étudiants",
+ titre:"OscarInsight : prédire le nombre d’Oscars d’un film",
+ outils:["Python","Selenium","Poisson tronqué","Random Forest","Bootstrap","Streamlit"],
+ contexte:"Les données se trouvent sur une page dont le tableau n’apparaît qu’après un clic (AJAX). La question : combien de statuettes un film nommé va-t-il remporter ?",
+ role:"Responsable de la partie modélisation : choix des modèles, validation, bootstrap, décomposition de la variance et pages de prévision de l’application.",
+ solution:"Collecte dynamique de 87 films primés (2010-2015) avec Selenium. La cible commence à 1, d’où une régression de Poisson tronquée en zéro, comparée à un Poisson classique, une forêt aléatoire et des références naïves, par validation croisée. Application Streamlit : saisie d’un film, prévision, films comparables.",
+ limite:"Avec 87 films, l’intervalle de confiance de l’erreur est presque aussi large que l’erreur : le gain est établi face aux références naïves, seulement probable face à la forêt aléatoire.",
+ kpis:[["87","films collectés"],["0,39","MAE du modèle final"],["−25 %","d’erreur face à la référence"],["0,62","R² hors échantillon"]],
+ liens:[["Code et README","projects/oscarinsight/"]]},
+{publie:true, id:"maxs", cat:"Management & développement web", niveau:"ISE 3", date:"Décembre 2026", type:"Projet de management",
+ titre:"Les MAXS : organisation d’un groupe de répétition et plateforme web",
+ outils:["Django","Organisation","Gestion d’équipe"],
+ contexte:"Le groupe de répétition « Les MAXS » n’avait aucune organisation : emplois du temps décidés par WhatsApp et irréguliers, aucun suivi des programmes, donc des réunions de suivi coûteuses.",
+ role:"Concepteur de l’organisation et de la plateforme, et Directeur Général du groupe.",
+ solution:"Structure de huit rôles avec le Directeur Général comme administrateur, circuit d’information défini, et plateforme web Django pour publier les emplois du temps et suivre les programmes.",
+ liens:[["Fiche du projet","projects/maxs/"]]},
+{publie:true, id:"huffpost", cat:"Web mining", niveau:"ISE 3", date:"2026", type:"Projet de web mining n° 3, travail de groupe (Groupe 3)",
+ titre:"Cartographie des thématiques de l’actualité en ligne (HuffPost)",
+ outils:["Python","NLTK","LDA","NMF","TF-IDF","VADER","Streamlit"],
+ contexte:"Quels sont les grands sujets de l’actualité, quelle tonalité les accompagne, et comment évoluent-ils entre 2012 et 2022 ? Le corpus compte 209 012 articles du HuffPost.",
+ solution:"Nettoyage du corpus (42 rubriques ramenées à 33 après fusion des rubriques renommées), prétraitement textuel avec stemming du corpus complet et lemmatisation d’un échantillon stratifié de 25 %, détection de 10 thèmes par LDA et NMF, puis analyse des sentiments avec VADER par thème et par année. Tableau de bord Streamlit pour explorer les thèmes, les périodes et les articles.",
+ limite:"Une seule source américaine, peu d’articles après 2018, noms de thèmes attribués par l’analyste, et sentiment lexical sans vérité terrain.",
+ kpis:[["209 012","articles analysés"],["10","thèmes bien séparés"],["0,50","silhouette (aléatoire : −0,02)"],["25 % → 47 %","articles négatifs, 2012-2018"]],
+ liens:[["Code et README","projects/webmining-huffpost/"]]},
+{publie:true, id:"century21", cat:"Web scraping", niveau:"ISE 3", date:"2026", type:"Travaux pratiques n° 2 de web scraping",
+ titre:"Prédiction des prix immobiliers par quartier (Century 21)",
+ outils:["Python","Selenium","scikit-learn","Extra Trees","Streamlit","Tests statistiques"],
+ contexte:"Estimer le prix d’un bien à partir de ses caractéristiques et de son quartier, avec des annonces collectées automatiquement dans cinq villes de Californie.",
+ solution:"Scraping Selenium d’une liste à défilement infini, robuste aux coupures de connexion (reprise ville par ville). Nettoyage chiffré (1 074 annonces, 1 064 retenues), analyse statistique, puis comparaison de cinq approches : référence, Ridge, Random Forest, Extra Trees, Gradient Boosting, par validation croisée. Tableau de bord Streamlit avec estimation, annonces comparables et comparaison louer ou acheter.",
+ limite:"Ce sont des prix demandés, avec environ 6 annonces par code postal : l’erreur reste importante (MAPE d’environ 28 %), les estimations sont indicatives.",
+ kpis:[["1 064","annonces retenues"],["27,7 %","MAPE du modèle retenu"],["0,69","R² (log-prix)"],["5","modèles comparés"]],
+ liens:[["Code et README","projects/scraping-century21/"]]},
+{publie:true, id:"econometrie", cat:"Économétrie & statistique", niveau:"ISE 3", date:"2026-2027", type:"Projet d’économétrie avancée, travail de groupe (5 élèves)",
+ titre:"Effet du crédit sur l’inflation et la croissance au Burkina Faso (SVAR, 1962-2025)",
+ outils:["SVAR","VAR","Johansen","Bootstrap","Projections locales","Restrictions de signe"],
+ contexte:"Les modèles à équations simultanées, du cadre théorique à une application : un choc de crédit au secteur privé affecte-t-il l’inflation et la croissance au Burkina Faso ? Quatre séries annuelles de la Banque mondiale sur 64 ans.",
+ solution:"Partie théorique : démonstration que les moindres carrés indirects et doubles sont des méthodes à variables instrumentales, et étude de l’identification d’un système à trois équations. Partie empirique : construction des données (PIB réel converti à taux fixe, M2 reconstruite et raccordée), stationnarité, cointégration de Johansen, VAR(1) validé, identification récursive juste identifiée puis sur-identifiée testée, réponses impulsionnelles avec bootstrap, décomposition de la variance, puis projections locales, restrictions de signe, fenêtres glissantes et 13 variantes de robustesse.",
+ limite:"Données annuelles, ratio crédit/PIB sensible à son dénominateur, taux directeur et taux de change absents du système, faible puissance des tests avec 62 observations.",
+ kpis:[["< 1 %","de la variance expliquée par le crédit"],["+2,4 %","effet d’un choc monétaire sur les prix"],["62","observations utiles (1964-2025)"],["13","variantes de robustesse"]],
+ liens:[["Résumé du projet","projects/econometrie-svar-burkina/"]]},
+{publie:false, id:"memoire", cat:"Économétrie & recherche", niveau:"Mémoire", date:"2026", type:"Mémoire de recherche en économie",
+ titre:"[TITRE DU MÉMOIRE]", outils:[], contexte:"[Résumé en 3 phrases]", role:"Auteur.", solution:"[Méthode et résultats principaux]"}
+/* Modèle à copier pour un projet des niveaux 1 à 4 :
+{publie:true, id:"nom-court", cat:"Catégorie", niveau:"ISE 1", date:"Mois année", type:"Projet de groupe / individuel",
+ titre:"Titre", outils:["Outil 1","Outil 2"], contexte:"...", role:"...", solution:"...",
+ kpis:[["valeur","libellé"]], liens:[["Code","projects/nom-court/"]]} */
+];
+const SOON = [["Économétrie des données de panel","Modèles à effets fixes et aléatoires."],["Sécurité des données","Protection et confidentialité."],["Bases de données avancées","Conception et optimisation."],["NLP","Traitement automatique du langage."],["Machine learning avancé","Modèles et évaluation rigoureuse."]];
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const pub=PROJECTS.filter(p=>p.publie);
+const cats=["Tous",...new Set(pub.map(p=>p.cat))];
+let cur="Tous";
+function render(){
+ document.getElementById("chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+ document.getElementById("list").innerHTML=pub.filter(p=>cur==="Tous"||p.cat===cur).map(p=>`
+ <article class="proj" id="${p.id}"><h3>${esc(p.titre)}</h3>
+ <p class="meta">${esc(p.type)} · ${esc(p.niveau)} · ${esc(p.date)}</p>
+ ${(p.outils||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}
+ <dl><dt>Contexte</dt><dd>${esc(p.contexte)}</dd>${p.role?`<dt>Mon rôle</dt><dd>${esc(p.role)}</dd>`:""}<dt>Démarche et solution</dt><dd>${esc(p.solution)}</dd>
+ ${p.limite?`<dt>Limite</dt><dd>${esc(p.limite)}</dd>`:""}</dl>
+ ${p.kpis?`<div class="kpis">${p.kpis.map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("")}</div>`:""}
+ ${p.image?`<img src="${p.image}" alt="${esc(p.alt||"")}" loading="lazy">`:""}
+ ${(p.liens||[]).map(l=>`<p><a href="${l[1]}">${esc(l[0])} →</a></p>`).join("")}</article>`).join("");
+}
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){cur=b.dataset.c;render();}});
+document.getElementById("soon").innerHTML=SOON.map(s=>`<div class="card soon"><h3>${esc(s[0])}<span class="badge">prévu</span></h3><p>${esc(s[1])}</p></div>`).join("");
+render();
+</script>
+</body>
+</html>
