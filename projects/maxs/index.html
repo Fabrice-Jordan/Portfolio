@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les MAXS : conception d&#x27;une plateforme web pour un groupe de répétition · ATANGANA ATANGANA Fabrice</title>
+<meta name="description" content="Penser et concevoir de bout en bout la plateforme web d&#x27;un groupe de répétition de Yaoundé : rôles, ressources humaines, documents, comptabilité, page publique.">
+<meta property="og:title" content="Les MAXS : conception d&#x27;une plateforme web pour un groupe de répétition · ATANGANA ATANGANA Fabrice">
+<meta property="og:description" content="Penser et concevoir de bout en bout la plateforme web d&#x27;un groupe de répétition de Yaoundé : rôles, ressources humaines, documents, comptabilité, page publique.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fabrice-jordan.github.io/Portfolio/projects/maxs/">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="../../index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b5359"/><text x="20" y="26.5" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#fff" letter-spacing="0.5">AF</text></svg><span><b>ATANGANA ATANGANA Fabrice</b><small>Ingénieur statisticien économiste en formation</small></span></a>
+<nav class="site-nav" aria-label="Navigation principale"><a href="../../index.html">Accueil</a><a href="../../about/index.html">À propos</a><a href="../../projects/index.html" aria-current="page">Projets</a><a href="../../experience/index.html">Expériences</a><a href="../../skills/index.html">Compétences</a><a href="../../research/index.html">Recherche</a><a href="../../cv/index.html">CV</a><a href="../../index.html#contact">Contact</a></nav>
+<button class="theme-btn" id="theme-toggle" type="button" aria-label="Changer de thème clair ou sombre"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18V3z" fill="currentColor"/><circle cx="12" cy="12" r="9"/></svg></button>
+</div></header>
+<main id="main">
+<article class="article wrap narrow"><p class="crumb"><a href="../index.html">← Tous les projets</a></p>
+<div><span class="tag">Conception de plateforme</span></div><h1>Les MAXS : conception d'une plateforme web pour un groupe de répétition</h1><p class="meta">Projet réel, pour un groupe qui existe et que je dirige · conception personnelle · Django · dépôt GitHub privé · depuis novembre 2026</p><p class="lead">Un groupe de répétition fonctionnait à coups de messages WhatsApp. J'ai pensé et conçu la plateforme web qui porte son organisation : qui fait quoi, quels documents circulent, comment ils sont validés, et ce que voit chaque visiteur.</p><div class="body">
+<h2>Présentation</h2>
+<p>« Les MAXS » est un groupe de répétition pour élèves de lycée et de collège de Yaoundé. La plateforme est un projet de conception personnel : j'en ai défini les besoins, les rôles, les écrans et les règles de gestion, puis je l'ai développée avec Django 5.2. Son code est hébergé dans un dépôt GitHub privé, que je ne rends pas public ; cette fiche en décrit la conception, et une démonstration est possible sur demande.</p>
+<h2>Problématique</h2>
+<p>Avant la plateforme, les emplois du temps se décidaient par messages, les documents de cours circulaient sans circuit de validation et le suivi des programmes demandait des réunions coûteuses. Comment faire d'un groupe informel une organisation lisible, où chacun voit ce qui le concerne, où les documents sont déposés, relus et validés à des échéances connues, et où les informations pratiques sont accessibles aux parents et aux élèves ?</p>
+<h2>Conception et méthodologie</h2>
+<h3>Une organisation par rôles</h3>
+<p>Le cœur de la conception est un système de rôles : le directeur général, qui administre la plateforme, les ressources humaines, la comptabilité, le coordonnateur général, les coordonnateurs de matière et les encadreurs, titulaires ou adjoints. Un même compte peut porter plusieurs rôles et basculer de l'un à l'autre : les droits suivent toujours le rôle actif. Chaque rôle ne voit que ses écrans et ses actions.</p>
+<h3>Les modules</h3>
+<p>Le module des ressources humaines gère les comptes et les profils, l'attribution des rôles, les classes et sections, et les emplois du temps hebdomadaires, qui sont publiés une fois validés ; un tableau de bord résume la situation. Le module des documents organise le circuit d'un support de cours ou d'un sujet : dépôt, modification, soumission, validation par le coordonnateur de la matière, puis téléchargement sécurisé. Les fichiers restent privés et hors du dépôt GitHub. Un calendrier de production fixe les échéances, soumission dix jours avant, validation sept jours avant, programmation cinq jours avant, au rythme des compositions toutes les deux semaines. Un format de sujet en PDF est prévu, avec entête, barème sur 40 et deux parties.</p>
+<p>Le module de comptabilité suit les paiements des élèves, la rémunération des encadreurs et la logistique, à partir de trois entrées distinctes. Une page propre au directeur général lui permet de gérer le personnel de direction, de réinitialiser les mots de passe, de suivre les rapports mensuels et les réunions. Enfin, une page publique destinée aux invités est organisée en onglets, pour les emplois du temps, l'inscription et le paiement, l'équipe et le contact ; son contenu est modifiable par l'administrateur sans toucher au code.</p>
+<h3>Démarche de développement</h3>
+<p>Je suis parti des besoins du terrain pour définir les rôles, puis les écrans de chacun, puis les règles de validation, avant de coder application par application dans Django, avec des droits d'accès vérifiés rôle par rôle. Les données sensibles ne sont pas dans le dépôt. Une première version de test a été déployée sur PythonAnywhere fin novembre 2026.</p>
+<h2>Résultats</h2>
+<p>La plateforme est en version de test : le portail par rôle avec changement de rôle, l'espace des ressources humaines, le circuit de validation des documents, le module de comptabilité et la page publique existent et sont déployés pour essai. L'organisation du groupe repose désormais sur des règles écrites que la plateforme applique, au lieu d'arrangements passant par des messages.</p>
+<h2>Limites et suite</h2>
+<p>La mise en production reste à faire, après une phase de test avec les utilisateurs réels. Les évolutions envisagées sont un espace élève de type salle de classe virtuelle, avec à terme un assistant conversationnel, une application mobile installable et la synchronisation des annonces avec WhatsApp, ainsi qu'une fiche d'émargement. L'architecture actuelle est celle d'un premier déploiement : elle devra être durcie (sauvegardes, journalisation, tests automatisés) avant l'usage régulier.</p>
+</div><div class="links">
+<a class="btn" href="https://github.com/Fabrice-Jordan/Portfolio/tree/main/projects/maxs">Voir le dossier sur GitHub</a>
+</div><nav class="pager" aria-label="Autres projets">
+<a href="../econometrie-svar-burkina/index.html">← Crédit, inflation et croissance au Burkina Faso</a>
+<span></span>
+</nav></article>
+</main>
+<footer class="site-footer">
+<div class="wrap foot">
+<div><b>ATANGANA ATANGANA Fabrice</b><br>Yaoundé, Cameroun</div>
+<div class="fc" data-contact="inline"><a href="https://github.com/Fabrice-Jordan">GitHub</a></div>
+</div>
+<div class="wrap small">© 2026 ATANGANA ATANGANA Fabrice · Dernière mise à jour : décembre 2026. Les projets de groupe sont signalés comme tels.</div>
+</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

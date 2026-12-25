@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartographier les thèmes de l&#x27;actualité en ligne : le web mining du HuffPost · ATANGANA ATANGANA Fabrice</title>
+<meta name="description" content="Dix thèmes et leur tonalité dans 209 012 articles d&#x27;actualité publiés entre 2012 et 2022.">
+<meta property="og:title" content="Cartographier les thèmes de l&#x27;actualité en ligne : le web mining du HuffPost · ATANGANA ATANGANA Fabrice">
+<meta property="og:description" content="Dix thèmes et leur tonalité dans 209 012 articles d&#x27;actualité publiés entre 2012 et 2022.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fabrice-jordan.github.io/Portfolio/projects/webmining-huffpost/">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="../../index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b5359"/><text x="20" y="26.5" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#fff" letter-spacing="0.5">AF</text></svg><span><b>ATANGANA ATANGANA Fabrice</b><small>Ingénieur statisticien économiste en formation</small></span></a>
+<nav class="site-nav" aria-label="Navigation principale"><a href="../../index.html">Accueil</a><a href="../../about/index.html">À propos</a><a href="../../projects/index.html" aria-current="page">Projets</a><a href="../../experience/index.html">Expériences</a><a href="../../skills/index.html">Compétences</a><a href="../../research/index.html">Recherche</a><a href="../../cv/index.html">CV</a><a href="../../index.html#contact">Contact</a></nav>
+<button class="theme-btn" id="theme-toggle" type="button" aria-label="Changer de thème clair ou sombre"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18V3z" fill="currentColor"/><circle cx="12" cy="12" r="9"/></svg></button>
+</div></header>
+<main id="main">
+<article class="article wrap narrow"><p class="crumb"><a href="../index.html">← Tous les projets</a></p>
+<div><span class="tag">Data science &amp; machine learning</span><span class="tag">Collecte &amp; text mining</span><span class="tag">Tableaux de bord &amp; applications</span></div><h1>Cartographier les thèmes de l'actualité en ligne : le web mining du HuffPost</h1><p class="meta">Projet de web mining n° 3, travail de groupe (Groupe 3) · ISSEA, ISE L5 · 2026</p><p class="lead">Quels sont les grands sujets de l'actualité en ligne, quelle tonalité les accompagne, et comment évoluent-ils dans le temps ? Notre groupe a mis un corpus de plus de 200 000 articles à l'épreuve de la détection de thèmes et de l'analyse de sentiments.</p><div class="body">
+<h2>Présentation</h2>
+<p>Ce projet de fouille de textes porte sur les titres et résumés d'articles du HuffPost entre 2012 et 2022. Il compare deux méthodes de détection de thèmes, mesure la tonalité des articles et suit l'évolution des thèmes dans le temps, puis restitue le tout dans une application Streamlit, « HuffPost Insight ». Le projet est un travail de groupe ; le dépôt contient le notebook complet et l'application.</p>
+<h2>Problématique</h2>
+<p>Comment dégager, dans un corpus volumineux et déséquilibré, des thèmes interprétables et stables, comment mesurer leur tonalité, et que disent leurs évolutions de l'actualité publiée sur dix ans ? Il faut aussi savoir quelle confiance accorder à des thèmes que l'on nomme soi-même.</p>
+<h2>Littérature et hypothèses</h2>
+<p>La détection de thèmes s'appuie sur l'allocation de Dirichlet latente (Blei, Ng et Jordan, 2003) et sur la factorisation en matrices non négatives (Lee et Seung, 1999) ; la qualité des thèmes se juge par la cohérence (Röder, Both et Hinneburg, 2015) ; la tonalité est mesurée avec le lexique VADER (Hutto et Gilbert, 2014). Les hypothèses sont que deux méthodes différentes retrouvent en partie les mêmes thèmes, que le poids de certains thèmes suit l'actualité politique, et que la tonalité d'ensemble se dégrade quand les thèmes de violence et de politique gagnent du poids.</p>
+<h2>Données et méthodologie</h2>
+<h3>Le corpus</h3>
+<p>Le News Category Dataset (Misra, 2022) compte 209 527 articles avec le lien, le titre, la rubrique, le résumé, les auteurs et la date. Six titres vides et 509 doublons (sur le lien, puis sur le couple titre et résumé) sont supprimés, ce qui laisse 209 012 articles. Les rubriques passent de 42 à 33 : neuf rubriques renommées par le site sont fusionnées si deux preuves concordent, à savoir des périodes d'activité qui se relaient et un voisinage de vocabulaire mesuré par la similarité cosinus des profils TF-IDF. Le corpus est très déséquilibré : 91,8 % des articles datent de 2012-2017 ; les périodes d'analyse sont donc 2012 à 2018, puis 2019-2022 regroupées.</p>
+<h3>Préparation du texte</h3>
+<p>Le texte analysé est le titre suivi du résumé. Il est mis en minuscules, débarrassé des adresses web et des possessifs, réduit aux lettres, puis les mots vides sont retirés : 198 de NLTK, 59 génériques et 17 éditoriaux, soit 274, avec écartement des mots de moins de trois lettres. Deux normalisations sont comparées : le stemming de Porter, appliqué à tout le corpus (de 85 521 mots distincts à 59 838 racines), et la lemmatisation WordNet, plus coûteuse, appliquée à un échantillon stratifié de 25 % dans chaque croisement rubrique par période, soit 52 236 articles. La marge d'erreur maximale de cet échantillon est de 0,37 point.</p>
+<h3>Deux chaînes de détection de thèmes</h3>
+<p>La première chaîne compte les mots sur les racines (vocabulaire de 14 796 termes, fréquence minimale de 10 documents, maximale de 30 %) et ajuste une LDA en ligne sur le corpus complet. La seconde calcule un TF-IDF sur les lemmes de l'échantillon (avec pondération sous-linéaire) et ajuste une factorisation non négative avec la divergence de Kullback-Leibler. Le nombre de thèmes est choisi sur la cohérence C_v de la factorisation pour K de 6 à 14 : 0,512, 0,474, 0,524, 0,525 et 0,522 ; on retient K = 10, le plus petit nombre qui atteint le plateau sans thème fourre-tout. Les deux chaînes sont ensuite rapprochées par l'algorithme hongrois sur le tableau croisé des thèmes dominants. Les noms des thèmes viennent de listes de mots ancres rédigées à l'avance, alignées sur les thèmes trouvés.</p>
+<h3>Tonalité et évolution</h3>
+<p>VADER note le texte brut de chaque article : positif au-delà de 0,05, négatif en deçà de −0,05, neutre sinon. Le solde d'opinion, pourcentage de positifs moins pourcentage de négatifs, est calculé par thème et par période, de même que le poids de chaque thème.</p>
+<h2>Résultats</h2>
+<p>Les thèmes sont de bonne qualité : cohérence C_v moyenne de 0,52 (de 0,65 pour le thème Trump à 0,36 pour Société), diversité des mots de 0,96, similarité moyenne entre thèmes de 0,07, silhouette de 0,50 contre −0,02 pour un découpage aléatoire. L'accord entre la LDA et la factorisation est de 41 % ; cinq thèmes sont confirmés par les deux méthodes : célébrités (72 %), Trump (68 %), famille (63 %), santé (45 %) et cuisine (36 %).</p>
+<p>Le poids du thème Trump et Maison Blanche passe de 1,8 % des articles en 2012 à 26 % en 2018, celui des violences, de la police et des discriminations de 2,9 % à 16,9 %, alors que celui de la cuisine tombe de 17,6 % à 1,9 %. La tonalité suit le mouvement : 50,2 % des articles sont positifs, 34,0 % négatifs et 15,8 % neutres, mais la part des négatifs passe de 25,3 % en 2012 à 46,5 % en 2018 et à 50,9 % en 2019-2022. Le solde du thème des violences passe de −34 à −59 puis −62 ; celui de la cuisine de +53 à +17.</p>
+<p>Lecture du graphique : parmi les dix thèmes, aucun ne domine fortement, le plus important (célébrités, mode et mariages) pesant 13 % de l'échantillon. La part d'articles positifs passe de 61 % en 2012 à 37 % en 2019-2022 et celle des négatifs de 25 % à 51 %. Ces résultats décrivent le corpus étudié, issu d'un site américain, et non l'actualité en général ni l'opinion publique ; la période 2019-2022 repose sur beaucoup moins d'articles.</p>
+<p>L'application propose six pages : vue d'ensemble, thème à la loupe, sentiments par thème, qualité des thèmes, exploration des articles avec recherche de mot et analyse d'un texte saisi, qui est nettoyé, lemmatisé et projeté sur les thèmes puis noté par VADER.</p>
+<figure><img src="../../assets/images/huffpost-themes-tonalite.png" alt="Poids des thèmes et tonalité par période" loading="lazy"><figcaption>À gauche, la part de chaque thème dans l'échantillon ; à droite, la part d'articles positifs et négatifs par période (fichiers du tableau de bord du dépôt).</figcaption></figure>
+<h2>Limites</h2>
+<p>Le corpus vient d'une seule source américaine et compte peu d'articles après 2018. Les noms des thèmes sont attribués par l'analyste, et la silhouette, calculée sur les mêmes poids qui définissent les thèmes, mesure la netteté des affectations plutôt qu'une validité externe. VADER est un lexique sans vérité terrain pour le valider. Les deux chaînes diffèrent par plusieurs choix à la fois (vectorisation, normalisation, modèle, population), si bien que leurs écarts ne s'attribuent pas à un seul facteur. La dégradation de la tonalité vaut pour la période 2012-2018 ; en 2019-2022, la famille, la cuisine et les célébrités remontent.</p>
+<p>Le corpus préparé (24 Mo) et le modèle entraîné ne sont pas dans le dépôt : il faut télécharger le jeu de données sur Kaggle et exécuter le notebook pour les produire avant de lancer l'application.</p>
+<h2>Références</h2>
+<p class="ref">Blei, D. M., Ng, A. Y. et Jordan, M. I. (2003). Latent Dirichlet allocation. Journal of Machine Learning Research, 3, 993-1022.</p>
+<p class="ref">Lee, D. D. et Seung, H. S. (1999). Learning the parts of objects by non-negative matrix factorization. Nature, 401, 788-791.</p>
+<p class="ref">Hutto, C. J. et Gilbert, E. (2014). VADER: a parsimonious rule-based model for sentiment analysis of social media text. Proceedings of ICWSM.</p>
+<p class="ref">Röder, M., Both, A. et Hinneburg, A. (2015). Exploring the space of topic coherence measures. Proceedings of WSDM.</p>
+<p class="ref">Misra, R. (2022). News Category Dataset. arXiv:2209.11429.</p>
+</div><div class="links">
+<a class="btn" href="https://github.com/Fabrice-Jordan/Portfolio/tree/main/projects/webmining-huffpost">Voir le code sur GitHub</a>
+</div><nav class="pager" aria-label="Autres projets">
+<a href="../scraping-century21/index.html">← Prédire les prix immobiliers par quartier</a>
+<a href="../econometrie-svar-burkina/index.html">Crédit, inflation et croissance au Burkina Faso →</a>
+</nav></article>
+</main>
+<footer class="site-footer">
+<div class="wrap foot">
+<div><b>ATANGANA ATANGANA Fabrice</b><br>Yaoundé, Cameroun</div>
+<div class="fc" data-contact="inline"><a href="https://github.com/Fabrice-Jordan">GitHub</a></div>
+</div>
+<div class="wrap small">© 2026 ATANGANA ATANGANA Fabrice · Dernière mise à jour : décembre 2026. Les projets de groupe sont signalés comme tels.</div>
+</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

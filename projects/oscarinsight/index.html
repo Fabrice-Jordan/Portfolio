@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OscarInsight : prévoir le nombre d&#x27;Oscars d&#x27;un film · ATANGANA ATANGANA Fabrice</title>
+<meta name="description" content="Combien d&#x27;Oscars un film nommé va-t-il remporter ? Collecte automatique, modèle de comptage tronqué et application de prévision.">
+<meta property="og:title" content="OscarInsight : prévoir le nombre d&#x27;Oscars d&#x27;un film · ATANGANA ATANGANA Fabrice">
+<meta property="og:description" content="Combien d&#x27;Oscars un film nommé va-t-il remporter ? Collecte automatique, modèle de comptage tronqué et application de prévision.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fabrice-jordan.github.io/Portfolio/projects/oscarinsight/">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="../../index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b5359"/><text x="20" y="26.5" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#fff" letter-spacing="0.5">AF</text></svg><span><b>ATANGANA ATANGANA Fabrice</b><small>Ingénieur statisticien économiste en formation</small></span></a>
+<nav class="site-nav" aria-label="Navigation principale"><a href="../../index.html">Accueil</a><a href="../../about/index.html">À propos</a><a href="../../projects/index.html" aria-current="page">Projets</a><a href="../../experience/index.html">Expériences</a><a href="../../skills/index.html">Compétences</a><a href="../../research/index.html">Recherche</a><a href="../../cv/index.html">CV</a><a href="../../index.html#contact">Contact</a></nav>
+<button class="theme-btn" id="theme-toggle" type="button" aria-label="Changer de thème clair ou sombre"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18V3z" fill="currentColor"/><circle cx="12" cy="12" r="9"/></svg></button>
+</div></header>
+<main id="main">
+<article class="article wrap narrow"><p class="crumb"><a href="../index.html">← Tous les projets</a></p>
+<div><span class="tag">Data science &amp; machine learning</span><span class="tag">Collecte &amp; text mining</span><span class="tag">Tableaux de bord &amp; applications</span></div><h1>OscarInsight : prévoir le nombre d'Oscars d'un film</h1><p class="meta">Projet de groupe de quatre étudiants · ISSEA, ISE L5 · décembre 2026 · Ma contribution : la modélisation</p><p class="lead">Un film nommé aux Oscars en remportera-t-il un, deux, cinq ? Notre groupe a collecté les données d'un site dynamique, comparé plusieurs modèles de comptage et construit une application de prévision. J'ai pris en charge toute la partie modélisation.</p><div class="body">
+<h2>Présentation</h2>
+<p>OscarInsight est un projet de web scraping et de modélisation. Il part d'un tableau de films primés aux Oscars, qui ne s'affiche qu'après un clic sur chaque année, collecte ces données automatiquement, puis cherche à prévoir le nombre de statuettes d'un film à partir de ses nominations. Le projet a été mené à quatre. J'ai conçu et réalisé la modélisation : choix de la loi, sélection des variables, comparaison des modèles, validation, intervalles de prévision et décomposition de la variance. Le code, le notebook d'analyse et l'application Streamlit sont dans le dépôt.</p>
+<h2>Problématique</h2>
+<p>Combien d'Oscars remportera un film nommé, connaissant son nombre de nominations et l'année de la cérémonie ? La question est un problème de comptage particulier : le site ne liste que des films ayant gagné au moins une statuette, si bien que la variable à expliquer commence à 1 et jamais à 0, et qu'elle ne peut pas dépasser le nombre de nominations.</p>
+<h2>Littérature et hypothèses</h2>
+<p>Le cadre de référence est celui des modèles de comptage (Cameron et Trivedi, 2013) et, pour la troncature, des modèles de Poisson tronqués en zéro. Les hypothèses testées sont les suivantes : le nombre de nominations est le principal déterminant du nombre de prix, avec un effet qui n'est pas linéaire ; l'année de la cérémonie n'a pas d'effet propre ; les caractéristiques du titre (nombre de mots, présence d'un sous-titre, d'un chiffre) n'apportent rien. L'exploration des données conforte la première : la moyenne de récompenses passe de 1,00 pour les films à une nomination à 1,35 pour ceux qui en ont quatre à six, puis à 3,56 à partir de sept.</p>
+<h2>Données et méthodologie</h2>
+<h3>Collecte</h3>
+<p>La page source est un tableau chargé en AJAX, construit à partir de la liste Wikipédia des films oscarisés. Avec Selenium piloté par Microsoft Edge, le script lit la liste des années, clique sur chacune, attend que l'ancien tableau disparaisse puis que le nouveau apparaisse, et lit le titre, le nombre de nominations, le nombre de récompenses et la présence de l'icône du meilleur film. Chaque ligne conserve l'adresse source et la date de collecte, les doublons sont supprimés et une pause d'une seconde est respectée entre deux années. Le fichier final compte 87 films primés de 2010 à 2015, sans valeur manquante ; 61 d'entre eux, soit 70 %, n'ont remporté qu'un seul prix.</p>
+<h3>Analyse exploratoire</h3>
+<p>Les nominations ont une moyenne de 3,9 et les récompenses de 1,7. La corrélation entre les deux est de 0,75 (Pearson) et de 0,71 (Spearman). Un test de Kruskal-Wallis ne détecte pas d'effet de l'année (p = 0,52). Le prix du meilleur film est très lié au nombre de récompenses, mais il est volontairement écarté des variables explicatives : c'est lui-même une récompense, connue seulement après la cérémonie, et l'utiliser reviendrait à fuir l'information à prédire.</p>
+<h3>Les modèles comparés</h3>
+<p>Le modèle central est un Poisson tronqué en zéro, que j'ai codé à la main : lien logarithmique, vraisemblance de la loi tronquée maximisée par L-BFGS-B, loi calculée sur une grille puis plafonnée au nombre de nominations et renormalisée. Cette construction donne non seulement une moyenne mais aussi une médiane et la loi complète. Je l'ai comparé à une version binomiale négative, à une régression de Poisson pénalisée (paramètre choisi par validation croisée), à une forêt aléatoire volontairement bridée (300 arbres, profondeur 3) et à trois références naïves : toujours prédire 1, prédire la moyenne, ou appliquer le taux global de victoire aux nominations. Le test de surdispersion n'en trouve pas (paramètre proche de 0, p = 0,5) : le Poisson suffit.</p>
+<h3>Sélection des variables et validation</h3>
+<p>Le socle est composé des nominations et de l'année. Sept variables candidates ont été examinées : le carré des nominations, leur interaction avec l'année et cinq caractéristiques du titre. Une variable n'est retenue que si l'intervalle bootstrap de l'écart d'erreur est entièrement négatif pour au moins deux modèles, ou si le test du rapport de vraisemblance, corrigé par la méthode de Holm, est significatif et que l'erreur baisse pour au moins 75 % des modèles. Seul le carré des nominations passe ce filtre (variation de l'erreur de −0,118, intervalle de −0,240 à −0,017, p corrigé de 0,010).</p>
+<p>La performance est mesurée par validation croisée répétée à cinq plis et dix répétitions, soit dix prévisions hors échantillon par film, avec une erreur absolue moyenne dont l'intervalle est obtenu par bootstrap des films (2 000 tirages). Le modèle final est choisi par une règle écrite à l'avance : parmi les configurations à moins de 0,01 du minimum d'erreur, on préfère celle qui permet un intervalle de prévision, puis la plus simple. La prévision retenue est la médiane, qui minimise l'erreur absolue. Pour comparer deux modèles, un bootstrap apparié rééchantillonne les 87 films avec remise et applique les mêmes tirages aux deux modèles.</p>
+<h3>Intervalles de prévision et décomposition de la variance</h3>
+<p>L'intervalle à 90 % de l'application combine l'incertitude des paramètres, obtenue par 500 rééchantillonnages bootstrap des films, et le bruit de comptage : on tire un jeu de paramètres au hasard, puis un nombre de prix dans la loi tronquée plafonnée, 2 000 fois, et l'on retient les quantiles 5 % et 95 %. La contribution de chaque variable au pouvoir explicatif est décomposée par les valeurs de Shapley du R², calculées exactement, en échantillon et hors échantillon.</p>
+<h2>Résultats</h2>
+<p>Le modèle final est le Poisson tronqué avec les nominations, l'année et le carré des nominations. Son erreur absolue moyenne en validation croisée dépend de la règle de prévision : 0,44 statuette avec la moyenne de la loi prédite (intervalle à 95 % de 0,31 à 0,57) et 0,39 avec sa médiane (de 0,25 à 0,55), règle retenue parce qu'elle minimise l'erreur absolue. Ce choix s'est fait sur les mêmes données de validation, ce qui peut flatter légèrement le résultat. La meilleure référence naïve, qui applique le taux global de victoire aux nominations, atteint 0,53 : le gain est de 17 % avec la moyenne et de 25 % avec la médiane (calculs sur les valeurs non arrondies). Avec la médiane, l'écart apparié est de −0,135 statuette (intervalle de −0,261 à −0,014) et le modèle fait mieux dans 99 % des tirages bootstrap. Le R² hors échantillon est de 0,62. Les coefficients sont de 0,94 pour les nominations (intervalle bootstrap de 0,50 à 1,64), de −4,23 pour leur carré divisé par cent (de −8,20 à −1,32) et nul pour l'année (de −0,19 à 0,06). Dans la décomposition de la variance, les nominations expliquent 69 % du R² hors échantillon, leur carré 32 %, et l'année rien.</p>
+<p>Face à la forêt aléatoire, l'écart de −0,057 n'est pas démontré : son intervalle (de −0,120 à +0,006) contient zéro, même si le modèle gagne dans 96 % des tirages. Le gain face aux références naïves est donc établi, face à la forêt il est seulement probable.</p>
+<p>L'application Streamlit compte quatre pages : un accueil avec les chiffres clés et l'erreur de chaque modèle, une exploration filtrable des films, une page de prévision (année, nominations, prévision, intervalle à 90 %, films comparables) et une page sur la qualité des données, avec téléchargement du fichier et relance de la collecte.</p>
+<figure><img src="../../assets/images/oscarinsight-erreurs.png" alt="Erreur des modèles OscarInsight avec leur intervalle" loading="lazy"><figcaption>Erreur absolue moyenne de chaque modèle en validation croisée répétée, avec son intervalle à 95 % par bootstrap (fichier comparaison_cv.csv du dépôt). Les intervalles se chevauchent : c'est ce qui rend le gain sur la forêt aléatoire seulement probable.</figcaption></figure>
+<h2>Limites</h2>
+<p>L'échantillon ne compte que 87 films, dont 18 avec sept nominations ou plus, et l'intervalle de l'erreur est presque aussi large que l'erreur : la largeur de l'intervalle représente 78 % de l'erreur. Seuls les films primés sont observés, ce qui introduit un biais de sélection : la prévision est conditionnelle à « au moins une statuette ». Les films sont prédits indépendamment les uns des autres, alors que chaque cérémonie distribue un nombre fixe de prix, et l'on extrapole mal au-delà de douze nominations. Les variables disponibles sont pauvres : ni catégories, ni prix des guildes, ni films nommés sans prix. Une collecte de la liste complète de Wikipédia, avec les films nommés non primés, est la suite naturelle. La courbe d'apprentissage baisse encore quand on ajoute des films.</p>
+<h2>Références</h2>
+<p class="ref">Cameron, A. C. et Trivedi, P. K. (2013). Regression Analysis of Count Data (2e éd.). Cambridge University Press.</p>
+<p class="ref">Breiman, L. (2001). Random forests. Machine Learning, 45(1), 5-32.</p>
+<p class="ref">Efron, B. et Tibshirani, R. (1993). An Introduction to the Bootstrap. Chapman &amp; Hall.</p>
+<p class="ref">Pedregosa, F. et al. (2011). Scikit-learn: machine learning in Python. Journal of Machine Learning Research, 12, 2825-2830.</p>
+</div><div class="links">
+<a class="btn" href="https://github.com/Fabrice-Jordan/Portfolio/tree/main/projects/oscarinsight">Voir le code sur GitHub</a>
+</div><nav class="pager" aria-label="Autres projets">
+<a href="../shopcam/index.html">← ShopCam</a>
+<a href="../scraping-century21/index.html">Prédire les prix immobiliers par quartier →</a>
+</nav></article>
+</main>
+<footer class="site-footer">
+<div class="wrap foot">
+<div><b>ATANGANA ATANGANA Fabrice</b><br>Yaoundé, Cameroun</div>
+<div class="fc" data-contact="inline"><a href="https://github.com/Fabrice-Jordan">GitHub</a></div>
+</div>
+<div class="wrap small">© 2026 ATANGANA ATANGANA Fabrice · Dernière mise à jour : décembre 2026. Les projets de groupe sont signalés comme tels.</div>
+</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>
