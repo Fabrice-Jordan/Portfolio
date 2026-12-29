@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Arial,sans-serif" font-size="12">
-<rect width="760" height="300" fill="#ffffff"/>
-<g stroke="#888" stroke-width="1"><line x1="260" y1="150" x2="130" y2="50"/><line x1="260" y1="150" x2="130" y2="150"/><line x1="260" y1="150" x2="130" y2="250"/><line x1="260" y1="150" x2="380" y2="60"/><line x1="260" y1="150" x2="380" y2="240"/><line x1="500" y1="150" x2="380" y2="60"/><line x1="500" y1="150" x2="380" y2="240"/><line x1="500" y1="150" x2="630" y2="150"/><line x1="500" y1="150" x2="630" y2="50"/><line x1="500" y1="150" x2="630" y2="250"/></g>
-<g fill="#0f6e56"><rect x="200" y="128" width="120" height="44" rx="8"/><rect x="440" y="128" width="120" height="44" rx="8"/></g>
-<g fill="#fff" text-anchor="middle"><text x="260" y="154">Fact_Ventes</text><text x="500" y="154">Fact_Livraisons</text></g>
-<g fill="#f4f4ef" stroke="#bbb"><rect x="70" y="34" width="120" height="32" rx="6"/><rect x="70" y="134" width="120" height="32" rx="6"/><rect x="70" y="234" width="120" height="32" rx="6"/><rect x="320" y="44" width="120" height="32" rx="6"/><rect x="320" y="224" width="120" height="32" rx="6"/><rect x="570" y="134" width="120" height="32" rx="6"/><rect x="570" y="34" width="120" height="32" rx="6"/><rect x="570" y="234" width="120" height="32" rx="6"/></g>
-<g fill="#222" text-anchor="middle"><text x="130" y="55">Dim_Produit</text><text x="130" y="155">Dim_Paiement</text><text x="130" y="255">Dim_Client (SCD2)</text><text x="380" y="65">Dim_Temps (commande)</text><text x="380" y="245">Dim_Agence</text><text x="630" y="155">Dim_Transport</text><text x="630" y="55">Dim_Temps (livraison)</text><text x="630" y="255">Dim_Client (SCD2)</text></g>
-</svg>

@@ -12,7 +12,8 @@ from sklearn.model_selection import LeaveOneGroupOut
 from modeling import (VARIABLES, SOCLE, CANDIDATES, MODELES, Constante, _borner, construire_variables,
                       entrainer, decomposer_variance)
 
-FICHIER = "oscars_films.csv"
+import os
+FICHIER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "oscars_films.csv")
 MODELE_DEFAUT = "ZT-Poisson"
 VARIABLES_DEFAUT = SOCLE + ["nom_carre"]          # le socle nominations + annee_c est toujours inclus
 COLONNES_MODELING = {"titre": "title", "annee": "year", "recompenses": "awards",
@@ -28,13 +29,13 @@ st.set_page_config(page_title="OscarInsight - Prévision des Oscars", page_icon=
 # ---------------------------------------------------------------- Style
 st.markdown("""
 <style>
-.stApp { background: radial-gradient(1200px 600px at 70% -10%, #2a2410 0%, #0d0f1a 45%, #090b14 100%); }
+.stApp { background: #F4F7F8; }
 [data-testid="stHeader"] { background: transparent; }
-[data-testid="stSidebar"] { background: linear-gradient(180deg, #1c1a12 0%, #12131c 55%, #0d0f18 100%);
-                            border-right: 1px solid rgba(245,197,66,.15); }
-[data-testid="stSidebar"] * { color: #e2e8f0; }
+[data-testid="stSidebar"] { background: #FFFFFF;
+                            border-right: 1px solid #E3E8ED; }
+[data-testid="stSidebar"] * { color: #1f2a33; }
 [data-testid="stSidebarNav"]::before { content: "🏆  OscarInsight"; white-space: pre;
-    display: block; text-align: center; color: #fff; font-size: 1.35rem; font-weight: 800; line-height: 1.6;
+    display: block; text-align: center; color: #1f2a33; font-size: 1.35rem; font-weight: 800; line-height: 1.6;
     padding: 0 0 1.1rem 0; margin-bottom: .6rem; border-bottom: 1px solid rgba(245,197,66,.2); }
 [data-testid="stSidebarNav"] a { border-radius: 12px; padding: .45rem .8rem; margin: .12rem 0; }
 [data-testid="stSidebarNav"] a span { font-weight: 600; }
@@ -43,22 +44,22 @@ st.markdown("""
 [data-testid="stSidebarNav"] a[aria-current="page"] span { color: #1a1505 !important; }
 [data-testid="stSidebarNav"] a:hover { background: rgba(245,197,66,.14); }
 .block-container { padding-top: 2.2rem; max-width: 1250px; }
-.projet { background: rgba(255,255,255,.05); border: 1px solid rgba(245,197,66,.18); border-radius: 14px;
+.projet { background: #FFFBEF; border: 1px solid #F0DFB0; border-radius: 14px;
           padding: .9rem 1rem; font-size: .82rem; line-height: 1.5; }
-.projet b { color: #f5c542; }
+.projet b { color: #8a6508; }
 .hero { position: relative; overflow: hidden; border-radius: 22px; padding: 2.4rem 2.4rem 2.1rem 2.4rem;
-        background: linear-gradient(120deg, #1a1505 0%, #5c4306 45%, #b8860b 100%);
-        border: 1px solid rgba(245,197,66,.35); box-shadow: 0 20px 50px rgba(184,134,11,.3); margin-bottom: 1.4rem; }
-.hero h1 { color: #fff; font-size: 2.15rem; line-height: 1.2; margin: 0 0 .7rem 0; max-width: 64%; }
-.hero p { color: #fef3c7; font-size: 1.05rem; margin: 0 0 1.1rem 0; max-width: 60%; }
-.chip { display: inline-block; background: rgba(0,0,0,.3); border: 1px solid rgba(253,230,138,.35);
-        color: #fff; padding: .3rem .85rem; border-radius: 999px; font-size: .85rem; font-weight: 600; margin: 0 .4rem .4rem 0; }
+        background: linear-gradient(120deg, #FFF8E1 0%, #FCEBB2 55%, #F5C542 130%);
+        border: 1px solid #EBD28A; box-shadow: 0 10px 28px rgba(184,134,11,.16); margin-bottom: 1.4rem; }
+.hero h1 { color: #3b2a05; font-size: 2.15rem; line-height: 1.2; margin: 0 0 .7rem 0; max-width: 64%; }
+.hero p { color: #5b4a1c; font-size: 1.05rem; margin: 0 0 1.1rem 0; max-width: 60%; }
+.chip { display: inline-block; background: rgba(255,255,255,.75); border: 1px solid #E5CE86;
+        color: #5b4a1c; padding: .3rem .85rem; border-radius: 999px; font-size: .85rem; font-weight: 600; margin: 0 .4rem .4rem 0; }
 .hero svg { position: absolute; right: 2.4rem; bottom: 0; opacity: .95; }
 .titre { position: relative; overflow: hidden; border-radius: 18px; padding: 1.4rem 1.8rem; margin-bottom: 1.3rem;
-         background: linear-gradient(120deg, #1a1505 0%, #7a5a08 60%, #b8860b 100%);
-         border: 1px solid rgba(245,197,66,.3); box-shadow: 0 14px 34px rgba(184,134,11,.25); }
-.titre h2 { color: #fff; margin: 0; font-size: 1.65rem; }
-.titre p { color: #fef3c7; margin: .35rem 0 0 0; }
+         background: linear-gradient(120deg, #FFF8E1 0%, #FCEBB2 100%);
+         border: 1px solid #EBD28A; box-shadow: 0 8px 22px rgba(184,134,11,.12); }
+.titre h2 { color: #3b2a05; margin: 0; font-size: 1.65rem; }
+.titre p { color: #5b4a1c; margin: .35rem 0 0 0; }
 .kpi { background: linear-gradient(135deg, var(--c) 0%, var(--d) 100%); border-radius: 14px; padding: 1rem 2.6rem 2.4rem 1.15rem;
        height: 100%; min-height: 132px; position: relative; overflow: hidden; box-shadow: 0 12px 28px var(--o); }
 .kpi .lab { color: rgba(255,255,255,.88) !important; font-size: .78rem; font-weight: 700; letter-spacing: .06em;
@@ -68,14 +69,14 @@ st.markdown("""
             white-space: nowrap; margin-top: .35rem; position: relative; z-index: 2; }
 .kpi .sub { color: rgba(255,255,255,.8) !important; font-size: .78rem; margin-top: .2rem; position: relative; z-index: 2; }
 .kpi svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 34px; z-index: 1; }
-.section { color: #e2e8f0; font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+.section { color: #1f2a33; font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
            border-left: 3px solid #f5c542; padding: .15rem 0 .15rem .65rem; margin: 1.2rem 0 .6rem 0; }
 .etapes { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; gap: .5rem; margin: .2rem 0 1.4rem 0; }
-.etape { flex: 1; min-width: 130px; background: rgba(255,255,255,.04); border: 1px solid rgba(245,197,66,.18);
-         border-radius: 14px; padding: .85rem .8rem; text-align: center; color: #e2e8f0; font-weight: 700; }
+.etape { flex: 1; min-width: 130px; background: #FFFFFF; border: 1px solid #E3E8ED;
+         border-radius: 14px; padding: .85rem .8rem; text-align: center; color: #1f2a33; font-weight: 700; }
 .etape .ic { font-size: 1.5rem; display: block; margin-bottom: .2rem; }
-.etape .d { font-weight: 400; color: #94a3b8; font-size: .78rem; }
-.fleche { color: #f5c542; font-size: 1.3rem; font-weight: 800; align-self: center; }
+.etape .d { font-weight: 400; color: #64748b; font-size: .78rem; }
+.fleche { color: #b8860b; font-size: 1.3rem; font-weight: 800; align-self: center; }
 .prev { background: linear-gradient(120deg, #5c4306 0%, #b8860b 55%, #f5c542 100%); border-radius: 22px; padding: 1.7rem;
         text-align: center; box-shadow: 0 18px 40px rgba(245,197,66,.28); border: 1px solid rgba(253,230,138,.4); }
 .prev .lab { color: #fef3c7; font-size: 1rem; font-weight: 600; }
@@ -83,19 +84,19 @@ st.markdown("""
 .prev .val span { font-size: 1.3rem; font-weight: 700; }
 .prev .stat { font-size: 1.7rem; letter-spacing: .15rem; margin: .2rem 0 .3rem 0; }
 .prev .int { color: #fef9c3; font-size: .95rem; }
-div[data-testid="stPlotlyChart"] { background: #14161f; border: 1px solid rgba(245,197,66,.12); border-radius: 14px;
-                                   padding: .5rem; box-shadow: 0 10px 28px rgba(0,0,0,.35); }
-[data-testid="stVerticalBlockBorderWrapper"] { background: #14161f; border-radius: 14px !important;
-                                                border-color: rgba(245,197,66,.18) !important; }
+div[data-testid="stPlotlyChart"] { background: #FFFFFF; border: 1px solid #E3E8ED; border-radius: 14px;
+                                   padding: .5rem; box-shadow: 0 4px 14px rgba(15,23,42,.06); }
+[data-testid="stVerticalBlockBorderWrapper"] { background: #FFFFFF; border-radius: 14px !important;
+                                                border-color: #E3E8ED !important; }
 .stTabs [data-baseweb="tab-list"] { gap: .4rem; }
-.stTabs [data-baseweb="tab"] { background: rgba(255,255,255,.05); border-radius: 10px; padding: .4rem .9rem; }
+.stTabs [data-baseweb="tab"] { background: #EAF0F2; border-radius: 10px; padding: .4rem .9rem; }
 .stTabs [aria-selected="true"] { background: #b8860b !important; }
 .stTabs [aria-selected="true"] p { color: #fff !important; }
-[data-testid="stWidgetLabel"] p { color: #e2e8f0 !important; font-weight: 600; font-size: .95rem; }
-[data-testid="stCaptionContainer"] p { color: #94a3b8 !important; }
-.form-titre { color: #f5c542; font-weight: 800; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
+[data-testid="stWidgetLabel"] p { color: #1f2a33 !important; font-weight: 600; font-size: .95rem; }
+[data-testid="stCaptionContainer"] p { color: #64748b !important; }
+.form-titre { color: #8a6508; font-weight: 800; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
               margin: .2rem 0 .4rem 0; padding-bottom: .3rem; border-bottom: 1px solid rgba(245,197,66,.2); }
-.stApp p, .stApp li, .stApp label { color: #e2e8f0; }
+.stApp p, .stApp li, .stApp label { color: #1f2a33; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -145,29 +146,29 @@ def virgule(x, d=2):
 
 def style_fig(fig, h=420):
     titre_fig = fig.layout.title.text
-    fig.update_layout(height=h, margin=dict(l=20, r=20, t=58, b=20), paper_bgcolor="#14161f", plot_bgcolor="#14161f",
-                      separators=", ", font=dict(family="Source Sans Pro, sans-serif", color="#cbd5e1", size=13),
-                      legend=dict(orientation="h", y=-0.22, x=0, title_text="", font=dict(color="#cbd5e1")),
+    fig.update_layout(height=h, margin=dict(l=20, r=20, t=58, b=20), paper_bgcolor="#ffffff", plot_bgcolor="#ffffff",
+                      separators=", ", font=dict(family="Source Sans Pro, sans-serif", color="#334155", size=13),
+                      legend=dict(orientation="h", y=-0.22, x=0, title_text="", font=dict(color="#334155")),
                       title=dict(text=titre_fig.upper() if titre_fig else None, x=0.01, xanchor="left",
-                                 font=dict(size=14, color="#e2e8f0", family="Source Sans Pro, sans-serif")),
-                      hoverlabel=dict(bgcolor="#0f1118", font_size=13, font_color="#f8fafc", bordercolor=OR))
+                                 font=dict(size=14, color="#1f2a33", family="Source Sans Pro, sans-serif")),
+                      hoverlabel=dict(bgcolor="#ffffff", font_size=13, font_color="#1f2a33", bordercolor=OR))
     for axe in (fig.update_xaxes, fig.update_yaxes):
-        axe(gridcolor="rgba(148,163,184,.12)", zerolinecolor="rgba(148,163,184,.2)",
-            linecolor="rgba(148,163,184,.25)", automargin=True, title_standoff=12)
+        axe(gridcolor="rgba(100,116,139,.16)", zerolinecolor="rgba(100,116,139,.3)",
+            linecolor="rgba(100,116,139,.35)", automargin=True, title_standoff=12)
     return fig
 
 
 def jauge(valeur, mini, maxi, titre_j, suffixe="", repere=None, couleur=OR, h=260, format_v=",.1f"):
     fig = go.Figure(go.Indicator(
         mode="gauge+number", value=valeur,
-        number=dict(suffix=suffixe, font=dict(size=28, color="#f8fafc"), valueformat=format_v),
-        title=dict(text=titre_j.upper(), font=dict(size=13, color="#e2e8f0")),
+        number=dict(suffix=suffixe, font=dict(size=28, color="#1f2a33"), valueformat=format_v),
+        title=dict(text=titre_j.upper(), font=dict(size=13, color="#1f2a33")),
         gauge=dict(axis=dict(range=[mini, maxi], tickcolor="#64748b", tickfont=dict(color="#94a3b8", size=11)),
-                   bar=dict(color=couleur, thickness=.32), bgcolor="#0f1118", borderwidth=0,
-                   steps=[dict(range=[mini, maxi], color="rgba(148,163,184,.12)")],
+                   bar=dict(color=couleur, thickness=.32), bgcolor="#F1F5F9", borderwidth=0,
+                   steps=[dict(range=[mini, maxi], color="rgba(100,116,139,.12)")],
                    threshold=dict(line=dict(color="#f97316", width=4), thickness=.85, value=repere) if repere is not None else None)))
-    fig.update_layout(height=h, margin=dict(l=45, r=45, t=70, b=15), paper_bgcolor="#14161f", separators=", ",
-                      font=dict(family="Source Sans Pro, sans-serif", color="#cbd5e1"))
+    fig.update_layout(height=h, margin=dict(l=45, r=45, t=70, b=15), paper_bgcolor="#ffffff", separators=", ",
+                      font=dict(family="Source Sans Pro, sans-serif", color="#334155"))
     return fig
 
 
@@ -250,14 +251,14 @@ def page_accueil():
     st.markdown(f"""
     <div class="hero">
       <h1>Combien d'Oscars un film peut-il remporter ?</h1>
-      <p>{len(data)} films primés aux Oscars de {A_MIN} à {A_MAX}, collectés avec Selenium sur une page AJAX,
+      <p>{len(data)} films primés aux Oscars de {A_MIN} à {A_MAX}, scrapés avec Selenium sur une page AJAX,
       analysés, puis un modèle pour prévoir le nombre de récompenses à partir des nominations.</p>
       <span class="chip">🎬 {len(data)} films · {data.annee.nunique()} cérémonies</span>
       <span class="chip">🌐 Selenium</span><span class="chip">📈 {MODELE_DEFAUT}</span>
       {STATUETTE_SVG}
     </div>
     <div class="etapes">
-      <div class="etape"><span class="ic">🌐</span>Collecte<div class="d">Selenium, clic sur chaque année</div></div><span class="fleche">➜</span>
+      <div class="etape"><span class="ic">🌐</span>Scraping<div class="d">Selenium, clic sur chaque année</div></div><span class="fleche">➜</span>
       <div class="etape"><span class="ic">🧹</span>Contrôle<div class="d">doublons, cohérence</div></div><span class="fleche">➜</span>
       <div class="etape"><span class="ic">📊</span>Analyse<div class="d">nominations et récompenses</div></div><span class="fleche">➜</span>
       <div class="etape"><span class="ic">🌲</span>Modélisation<div class="d">Poisson tronqué, forêt aléatoire</div></div><span class="fleche">➜</span>
@@ -281,7 +282,7 @@ def page_accueil():
                      color_discrete_map=COUL_ANNEES, category_orders=ORDRE_ANNEES, hover_name="titre",
                      hover_data={"annee": True, "nominations": True, "recompenses": True},
                      title="Récompenses selon les nominations", opacity=.75)
-    fig.update_traces(marker=dict(size=10, line=dict(color="#0f1118", width=1)))
+    fig.update_traces(marker=dict(size=10, line=dict(color="#ffffff", width=1)))
     fig.add_scatter(x=moy_par_nom.nominations, y=moy_par_nom.recompenses, mode="lines+markers", name="Moyenne observée",
                     line=dict(color=OR, width=3), marker=dict(size=7))
     fig.update_layout(xaxis_title="Nominations", yaxis_title="Récompenses")
@@ -304,7 +305,7 @@ def page_accueil():
                  color_continuous_scale=[[0, OR_FONCE], [1, OR_CLAIR]],
                  hover_data={"nominations": True, "recompenses": True, "film": False},
                  title="Les 10 films les plus récompensés")
-    fig.update_traces(textposition="outside", textfont=dict(color="#e2e8f0"))
+    fig.update_traces(textposition="outside", textfont=dict(color="#1f2a33"))
     fig.update_layout(xaxis_title="Récompenses", yaxis_title="", coloraxis_showscale=False,
                       xaxis_range=[0, top.recompenses.max() + 1])
     g3.plotly_chart(style_fig(fig, 380), width="stretch", theme=None)
@@ -557,7 +558,7 @@ def reinitialiser_filtres():
 
 
 def page_donnees():
-    titre("Données et collecte", "Films collectés avec Selenium sur une page dont le contenu se charge en AJAX")
+    titre("Données et scraping", "Films scrapés avec Selenium sur une page dont le contenu se charge en AJAX")
     if "f_annees" not in st.session_state:
         reinitialiser_filtres()
     f1, f2, f3, f4 = st.columns([2, 1.4, 1.4, 1.4], vertical_alignment="bottom")
@@ -622,13 +623,13 @@ PAGES = [
     ("accueil", page_accueil, "Accueil", ":material/home:"),
     ("analyse", page_analyse, "Nominations et récompenses", ":material/bar_chart:"),
     ("prevision", page_prevision, "Prévoir un film", ":material/trophy:"),
-    ("donnees", page_donnees, "Données et collecte", ":material/database:"),
+    ("donnees", page_donnees, "Données et scraping", ":material/database:"),
 ]
 defaut = os.environ.get("OSCARS_PAGE", "accueil")
 nav = st.navigation([st.Page(f, title=t, icon=i, url_path=k, default=(k == defaut)) for k, f, t, i in PAGES])
 with st.sidebar:
     st.write("")
-    st.markdown(f"""<div class="projet"><b>Projet Web Scraping · Groupe 3</b><br>ISSEA · ISE3 · filière DSM<br><br>
+    st.markdown(f"""<div class="projet"><b>Projet Web Scraping · Groupe 3</b><br>ISSEA · ISE L5 · filière DSM<br><br>
     Thème : prédiction du nombre de récompenses aux Oscars<br>
     Données : {len(data)} films, cérémonies {A_MIN} à {A_MAX}<br>
     Modèle : {MODELE_DEFAUT} (± {virgule(MAE)} récompense)</div>""", unsafe_allow_html=True)
