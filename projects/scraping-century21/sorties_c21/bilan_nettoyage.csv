@@ -1,0 +1,9 @@
+étape,retirées,restantes,règle
+Données brutes,0,872,
+1. Doublons de numéro MLS,0,872,garder la 1re
+2. Doublons adresse + prix,8,864,"même bien, autre identifiant"
+3. Valeurs impossibles,0,864,"prix/surface ≤ 0, négatifs"
+"4. Sans prix, surface ou code postal",0,864,non imputables
+5. Logement non ordinaire,4,860,surface < 200 ou > 10 000 sqft ; > 15 chambres
+6. Prix au pi² sévèrement trop bas,4,856,< 3×IQR sous Q1 (log) : surface erronée
+7. Extrêmes marqués (conservés),0,856,74 annonces marquées
